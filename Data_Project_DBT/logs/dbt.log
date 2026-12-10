@@ -1,0 +1,44 @@
+==================== 2026-11-30T21:18:35.639785Z | 01a22e52-ea76-7833-9229-847514ad3733 ====================
+21:18:35.640057 [info ]: Installing dbt project and profile setup
+21:18:35.642337 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+21:18:35.642464 [info ]: Success Project created successfully!
+21:18:35.642484 [info ]: Info Project name: jaffle_shop
+21:18:35.642493 [info ]: Info Project directory: jaffle_shop
+21:18:35.642529 [info ]: Info Setting up your profile...
+21:18:35.642673 [info ]: Info Creating new profile...
+21:22:44.987209 [info ]: Success Profile written to /Users/sujannarahari/.dbt/profiles.yml
+21:22:44.987566 [info ]: Validating profile inputs, adapters, and connection
+
+21:22:44.987653 [info ]: dbt 2.0.13
+21:22:44.988110 [info ]: Started loading project
+21:22:44.993310 [info ]: Loading ~/.dbt/profiles.yml
+21:22:44.995775 [info ]: Finished loading project [  0.01s]
+21:22:44.996163 [info ]: Started debugging
+21:22:44.996291 [info ]: Debugging profile: dev
+21:22:44.996315 [info ]: Debugging dbt version: 2.0.13
+21:22:44.996346 [info ]: Debugging platform: macos aarch64 (unix)
+21:22:44.996377 [info ]: Debugging adapter type: databricks (remote)
+21:22:45.012848 [info ]: Debugging dependencies:
+  git: OK
+21:22:45.013120 [info ]: Debugging connection:
+  "schema": "walmart_de.information_schema",
+  "host": "dbc-85a8cd42-005c.cloud.databricks.com",
+  "http_path": "/sql/1.0/warehouses/95694540a3ea3512"
+21:22:45.014005 [debug]: Databricks driver resolved: databricks 0.21.0.dev+dbt0.21.15
+21:22:51.376843 [debug]: borrow_tlocal_connection() took 6.363240292s
+21:22:51.379448 [debug]: create_debug_span(...).entered() took 156.834µs
+21:22:51.746089 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 366.515542ms
+21:22:51.746125 [debug]: reader.schema() took 416ns
+21:22:51.748704 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 369.227709ms
+21:22:51.748953 [debug]: concat_batches + normalize_result_column_names took 224.208µs
+21:22:51.749042 [debug]: record_current_span_status_from_attrs took 79.459µs
+21:22:51.749085 [debug]: Query executed on node unknown:
+select 1 as id
+21:22:51.749122 [debug]: drop(query_span_guard) (span exit/export) took 71.334µs
+21:22:51.749561 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 372.685084ms
+21:22:51.749655 [info ]: Debugging connection test: OK (6.7s)
+21:22:51.750048 [info ]: Debugged All checks passed!
+21:22:51.750126 [info ]: Finished debugging [  6.75s]
+21:22:51.884442 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' successfully for target 'dev' [4m 16s]
