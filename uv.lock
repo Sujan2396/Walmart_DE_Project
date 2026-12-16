@@ -3734,11 +3734,15 @@ name = "walmart-de-project"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "apache-airflow" },
     { name = "psycopg2-binary" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "psycopg2-binary", specifier = ">=2.9.13" }]
+requires-dist = [
+    { name = "apache-airflow", specifier = ">=3.4.0" },
+    { name = "psycopg2-binary", specifier = ">=2.9.13" },
+]
 
 [[package]]
 name = "watchfiles"
