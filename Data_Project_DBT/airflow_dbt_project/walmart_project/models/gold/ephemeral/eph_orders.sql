@@ -1,7 +1,6 @@
 select
     distinct
     orders_order_id,
-    order_items_order_item_id,
     orders_payment_method,
     orders_order_status,
     orders_created_timestamp,

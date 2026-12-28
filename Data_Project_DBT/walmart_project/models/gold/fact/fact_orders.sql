@@ -2,7 +2,7 @@ select
     orders_order_id,
     order_items_order_item_id,
     orders_customer_id,
-    employees_employee_id,
+    orders_store_id,
     order_items_product_id,
     orders_total_amount,
     order_items_quantity,

@@ -1,5 +1,7 @@
 
-CREATE TABLE customers (
+CREATE SCHEMA IF NOT EXISTS raw;
+
+CREATE TABLE raw.customers (
     customer_id BIGINT PRIMARY KEY,
     first_name VARCHAR(100),
     last_name VARCHAR(100),
@@ -13,7 +15,7 @@ CREATE TABLE customers (
     is_active CHAR(1)
 );
 
-CREATE TABLE stores (
+CREATE TABLE raw.stores (
     store_id BIGINT PRIMARY KEY,
     store_name VARCHAR(255),
     city VARCHAR(100),
@@ -24,7 +26,7 @@ CREATE TABLE stores (
     is_active CHAR(1)
 );
 
-CREATE TABLE products (
+CREATE TABLE raw.products (
     product_id BIGINT PRIMARY KEY,
     product_name VARCHAR(255),
     category VARCHAR(100),
@@ -35,7 +37,7 @@ CREATE TABLE products (
     is_active CHAR(1)
 );
 
-CREATE TABLE employees (
+CREATE TABLE raw.employees (
     employee_id BIGINT PRIMARY KEY,
     store_id BIGINT,
     first_name VARCHAR(100),
@@ -48,7 +50,7 @@ CREATE TABLE employees (
     is_active CHAR(1)
 );
 
-CREATE TABLE orders (
+CREATE TABLE raw.orders (
     order_id BIGINT PRIMARY KEY,
     customer_id BIGINT,
     store_id BIGINT,
@@ -61,7 +63,7 @@ CREATE TABLE orders (
     is_active CHAR(1)
 );
 
-CREATE TABLE order_items (
+CREATE TABLE raw.order_items (
     order_item_id BIGINT PRIMARY KEY,
     order_id BIGINT,
     product_id BIGINT,
