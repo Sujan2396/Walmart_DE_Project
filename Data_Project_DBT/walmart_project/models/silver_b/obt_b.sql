@@ -74,22 +74,6 @@
             s.processed_at as stores_processed_at""",
         "alias": "s",
         "join_condition": "o.store_id = s.store_id"
-    },
-    {
-        "table": ref('employees_t'),
-        "columns": """e.employee_id as employees_employee_id,
-            e.store_id as employees_store_id,
-            e.first_name as employees_first_name,
-            e.last_name as employees_last_name,
-            e.email as employees_email,
-            e.job_title as employees_job_title,
-            e.salary as employees_salary,
-            e.created_timestamp as employees_created_timestamp,
-            e.updated_timestamp as employees_updated_timestamp,
-            e.is_active as employees_is_active,
-            e.processed_at as employees_processed_at""",
-        "alias": "e",
-        "join_condition": "s.store_id = e.store_id"
     }
 ] %}
 

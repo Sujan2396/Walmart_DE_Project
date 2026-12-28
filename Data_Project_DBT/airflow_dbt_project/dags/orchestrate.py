@@ -63,18 +63,18 @@ def orchestrate():
         task_id="silver_technical_business_tests",
         bash_command="cd /opt/airflow/walmart_project && dbt test --select silver_b")
 
-    gold_ephemeral = BashOperator(
-        task_id="gold_ephemeral",
-        bash_command="cd /opt/airflow/walmart_project && dbt run --select gold/ephemeral")
-
     gold_dimensions = BashOperator(
         task_id="gold_dimensions",
         bash_command="cd /opt/airflow/walmart_project && dbt snapshot")
 
     gold_facts = BashOperator(
         task_id="gold_facts",
-        bash_command="cd /opt/airflow/walmart_project && dbt run --select gold/fact")
+        bash_command="cd /opt/airflow/walmart_project && dbt run --select path:models/gold/fact")
 
-    ingest_cdc() >> clean_targets() >> source_freshness() >> silver_technical >> silver_technical_tests >> silver_technical_business >> silver_technical_business_tests >> gold_ephemeral >> gold_dimensions >> gold_facts
+    gold_facts_tests = BashOperator(
+        task_id="gold_facts_tests",
+        bash_command="cd /opt/airflow/walmart_project && dbt test --select path:models/gold/fact")
+
+    ingest_cdc() >> clean_targets() >> source_freshness() >> silver_technical >> silver_technical_tests >> silver_technical_business >> silver_technical_business_tests >> gold_dimensions >> gold_facts >> gold_facts_tests
 
 orchestrate_dag = orchestrate()
