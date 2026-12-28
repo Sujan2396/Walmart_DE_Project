@@ -7,9 +7,24 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
 
 # Local environment variables and credentials
 .env
 .neon
+.env.*
+!.env.example
+!.*/.env.example
+
+# Dependency and generated artifacts
 node_modules/
+dbt_packages/
+target/
+logs/
+*.log
+*.pid
+
+# Local editor and OS files
+.DS_Store
+.vscode/
+.idea/
